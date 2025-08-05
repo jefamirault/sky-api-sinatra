@@ -1,0 +1,6 @@
+.byebug_history
+log/*
+.idea
+tmp/*
+.env
+clients.json

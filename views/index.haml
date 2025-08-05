@@ -1,0 +1,74 @@
+%head
+  %link{:rel => :stylesheet, :type => :"text/css", :href => "styles.css"}
+%body
+
+  %header
+    %h1 Blackbaud SKY Interface
+
+  %main
+    %section
+      %h2 Identity
+      - if user
+        %p
+          Authenticating as:
+          %strong #{user}
+
+      - if access_token.nil? && refresh_token.nil? && false
+        Missing access token. Request one using the link below.
+      - else
+
+        %p
+          Access Token:
+          - if access_token
+            - if expiry < Time.now
+              %strong Expired
+            - else
+              %strong Active (expires in #{((expiry - Time.now) / 60).round(1)} minutes)
+            |
+            %a{href: path('forget_access_token')} Forget Access Token
+          - else
+            %strong Missing
+          - if refresh_token
+            |
+            %a{href: path('force_refresh')} Refresh Token Now
+
+        %p
+          Refresh Token:
+          - if refresh_token
+            %strong Active
+            |
+            %a{href: path('forget_refresh_token')} Forget Refresh Token
+          - else
+            %strong Missing
+            (Re-Authentication Required)
+
+      %h2
+        %a{href: "https://app.blackbaud.com/oauth/authorize?client_id=c9597881-a012-4012-96e8-38a061e1187f&response_type=code&redirect_uri=#{REDIRECT_URI}"}
+          Authenticate New User
+    %section
+      %h2 Call the API
+      %p
+        Call the SKY endpoint using
+        %strong #{HOST_PATH}/api/{sky_endpoint}[?first_param=value][&#38additional_params=value]
+      %h2 Examples:
+      %ul
+        %li
+          %strong
+            %a{href: path('api/academics/courses')} Courses
+          %em (/academics/courses)
+        %li
+          %strong
+            %a{href: path('api/academics/departments')} Departments
+          %em (/academics/departments)
+        %li
+          %strong
+            %a{href: path('api/academics/enrollments/3621021')} Bart Simpson's Enrollments
+          %em (/academics/enrollments/3621021)
+        %li
+          %strong
+            %a{href: path('api/academics/teachers/5091804/sections')} Mr. A's Classes
+          %em (/academics/teachers/5091804/sections)
+        %li
+          %strong
+            %a{href: path('api/lists/advanced/142131?page=2&page_size=50')} Course Catalog
+          %em (/lists/advanced/142131?page=2&page_size=50)
